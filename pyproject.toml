@@ -1,0 +1,12 @@
+[tool.coverage.run]
+omit = [
+    "*test_*.py",
+    "tests/*",
+    "conftest.py",
+    "setup.py",
+    "__init__.py",
+    "_*.py"
+]
+
+[tool.coverage.report]
+skip_covered = true

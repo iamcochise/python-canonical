@@ -1,0 +1,19 @@
+{
+    "terminal.integrated.fontSize": 14,
+    "python.analysis.typeCheckingMode": "strict",
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}/src/libcanonical",
+        "${workspaceFolder}/src/canonical/ext/bittensor",
+        "${workspaceFolder}/src/canonical/ext/datasets",
+        "${workspaceFolder}/src/canonical/ext/http",
+        "${workspaceFolder}/src/canonical/ext/i18n",
+        "${workspaceFolder}/src/canonical/ext/jose",
+        "${workspaceFolder}/src/canonical/ext/google",
+        "${workspaceFolder}/src/canonical/ext/oauth2",
+        "${workspaceFolder}/src/canonical/ext/repository"
+    ],
+    "python.analysis.diagnosticSeverityOverrides": {
+        "reportMissingImports": "none",
+        "reportMissingTypeStubs": "none"
+    }
+}
