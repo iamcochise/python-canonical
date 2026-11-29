@@ -4,6 +4,7 @@ from .awaitablebytes import AwaitableBytes
 from .base64 import Base64
 from .base64int import Base64Int
 from .base64json import Base64JSON
+from .base64standard import StandardBase64
 from .base64string import Base64String
 from .base64urlencoded import Base64URLEncoded
 from .bcp47 import BCP47
@@ -58,6 +59,7 @@ __all__: list[str] = [
     'PosixSearchPath',
     'PythonSymbol',
     'SerializableSet',
+    'StandardBase64',
     'StringOrSet',
     'StringType',
     'Undecryptable',
