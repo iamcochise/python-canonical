@@ -20,6 +20,7 @@ from .hexencoded import HexEncoded
 from .httpheadertype import HTTPHeaderType
 from .httpretryafter import HTTPRetryAfter
 from .httpresourcelocator import HTTPResourceLocator
+from .httpsresourcelocator import HTTPSResourceLocator
 from .jsonpath import JSONPath
 from .numericdate import NumericDate
 from .phonenumber import Phonenumber
@@ -55,6 +56,7 @@ __all__: list[str] = [
     'HTTPHeaderType',
     'HTTPRetryAfter',
     'HTTPResourceLocator',
+    'HTTPSResourceLocator',
     'JSONPath',
     'NumericDate',
     'Phonenumber',

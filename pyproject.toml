@@ -7,6 +7,3 @@ omit = [
     "__init__.py",
     "_*.py"
 ]
-
-[tool.coverage.report]
-skip_covered = true

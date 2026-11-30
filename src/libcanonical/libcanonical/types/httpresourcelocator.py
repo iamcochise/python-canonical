@@ -1,9 +1,13 @@
 import functools
+import ipaddress
 from typing import Any
 from typing import ClassVar
 from typing import Self
 import urllib.parse
 
+import pydantic
+
+from .domainname import DomainName
 from .stringtype import StringType
 
 
@@ -43,6 +47,8 @@ class HTTPResourceLocator(StringType):
             _ = p.port
         except ValueError as e:
             raise ValueError(f"Not a valid URL: {v[:128]}") from e
+        adapter = pydantic.TypeAdapter(DomainName | ipaddress.IPv4Address | ipaddress.IPv6Address)
+        adapter.validate_python(p.hostname)
         return cls(v)
 
     @property
