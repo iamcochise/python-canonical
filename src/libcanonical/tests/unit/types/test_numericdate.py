@@ -108,3 +108,17 @@ def test_pydantic_python_json_serialization_and_schema():
     for invalid_json in ('-1', '"1700000000"', 'true', '1.5'):
         with pytest.raises(ValidationError):
             adapter.validate_json(invalid_json)
+
+
+def test_fromstring_utctime():
+    utc_2026 = NumericDate.fromstring('261130175803Z')
+    assert type(utc_2026) is NumericDate
+    assert utc_2026 == datetime.datetime(2026, 11, 30, 17, 58, 3, tzinfo=datetime.timezone.utc)
+
+    utc_1999 = NumericDate.fromstring('991231235959Z')
+    assert utc_1999 == datetime.datetime(1999, 12, 31, 23, 59, 59, tzinfo=datetime.timezone.utc)
+
+    adapter = TypeAdapter(NumericDate)
+    assert adapter.validate_python('261130175803Z') == utc_2026
+    with pytest.raises(ValidationError):
+        adapter.validate_python('691231235959Z')
