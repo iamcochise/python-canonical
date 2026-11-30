@@ -21,6 +21,7 @@ from .httpheadertype import HTTPHeaderType
 from .httpretryafter import HTTPRetryAfter
 from .httpresourcelocator import HTTPResourceLocator
 from .jsonpath import JSONPath
+from .numericdate import NumericDate
 from .phonenumber import Phonenumber
 from .pythonsymbol import PythonSymbol
 from .serializableset import SerializableSet
@@ -55,6 +56,7 @@ __all__: list[str] = [
     'HTTPRetryAfter',
     'HTTPResourceLocator',
     'JSONPath',
+    'NumericDate',
     'Phonenumber',
     'PosixSearchPath',
     'PythonSymbol',
