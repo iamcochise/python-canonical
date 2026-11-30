@@ -18,6 +18,10 @@ ASN_GENERALIZED: re.Pattern[str] = re.compile(
     r'\A(?P<base>[0-9]{4}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])(?:[01][0-9]|2[0-3])[0-5][0-9][0-5][0-9])(?:\.(?P<frac>[0-9]+))?Z\Z'
 )
 
+ASN_UTCTIME: re.Pattern[str] = re.compile(
+    r'\A(?P<yy>[0-9]{2})(?P<rest>(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])(?:[01][0-9]|2[0-3])[0-5][0-9][0-5][0-9])Z\Z'
+)
+
 
 class NumericDate(datetime.datetime):
     __module__: str = 'libcanonical.types'
@@ -107,6 +111,12 @@ class NumericDate(datetime.datetime):
             frac = match.group('frac')
             if frac and int(frac[0]) >= 5:
                 nd += datetime.timedelta(seconds=1)
+        if match := ASN_UTCTIME.match(v):
+            yy = int(match.group('yy'))
+            year = 1900 + yy if yy >= 50 else 2000 + yy
+            return cls.strptime(f"{year}{match.group('rest')}", '%Y%m%d%H%M%S').replace(
+                tzinfo=datetime.timezone.utc
+            )
         if nd is None:
             raise ValueError(f"Unable to parse as datetime: {v}")
         return nd
