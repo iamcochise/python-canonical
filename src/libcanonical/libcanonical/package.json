@@ -6,6 +6,7 @@
   "url": "https://github.com/iamcochise/python-canonical",
   "licenses": {"text": "MIT"},
   "install_requires": [
+    "anyio>=4.16.0",
     "click",
     "pydantic>2",
     "email-validator",
