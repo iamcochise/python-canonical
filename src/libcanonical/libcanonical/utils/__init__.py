@@ -10,6 +10,7 @@ from typing import Callable
 from ._chunks import chunks
 from ._delay import delay
 from ._deephash import deephash
+from ._filehasher import FileHasher
 from ._logging import logger
 from ._retry import retry
 from .deferred import Deferred
@@ -24,6 +25,7 @@ __all__: list[str] = [
     'logger',
     'retry',
     'Deferred',
+    'FileHasher',
 ]
 
 
