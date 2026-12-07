@@ -8,7 +8,7 @@ from typing import Literal
 import anyio
 
 
-class FileHasher:
+class PolymorphicHasher:
     bufsize: int = 256
 
     def __init__(
